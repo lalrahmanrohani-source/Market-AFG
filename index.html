@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="meta.title">Market AFG | د افغانستان آنلاین بازار</title>
+  <meta name="description" data-i18n-content="meta.desc" content="Market AFG – په افغانستان کې د هر ډول توکو د پلور او پیرود آنلاین بازار. مستقیم له پلورونکي سره په واټساپ اړیکه ونیسئ.">
+  <meta name="keywords" content="Market AFG, افغانستان بازار, آنلاین بازار, بازار آنلاین افغانستان, خرید و فروش, Afghanistan marketplace, buy and sell Afghanistan, اعلانات, موټر, کور, مبایل, موتر, خانه, موبایل">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:title" content="Market AFG">
+  <meta property="og:description" content="Afghanistan Online Marketplace | د افغانستان آنلاین بازار | بازار آنلاین افغانستان">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== PRELOADER ===== -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-logo">
+      <i class="fa-solid fa-store"></i>
+      <span>Market <b>AFG</b></span>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-store"></i></span>
+        <span class="logo-text">Market <span>AFG</span></span>
+      </a>
+
+      <form class="search-bar" id="searchForm" role="search" autocomplete="off">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="searchInput" data-i18n-placeholder="search.placeholder" placeholder="څه لټوې؟ موټر، کور، مبایل...">
+        <button type="submit" data-i18n="search.btn">لټون</button>
+      </form>
+
+      <nav class="nav" id="nav">
+        <a href="#home" class="nav-link active" data-i18n="nav.home">کور</a>
+        <a href="#categories" class="nav-link" data-i18n="nav.categories">کټګورۍ</a>
+        <a href="#ads" class="nav-link" data-i18n="nav.ads">اعلانونه</a>
+        <a href="#about" class="nav-link" data-i18n="nav.about">زموږ په اړه</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">اړیکه</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Language switcher -->
+        <div class="lang-switch" id="langSwitch">
+          <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false">
+            <i class="fa-solid fa-globe"></i>
+            <span id="langCurrent">پښتو</span>
+            <i class="fa-solid fa-chevron-down lang-caret"></i>
+          </button>
+          <ul class="lang-menu" id="langMenu">
+            <li><button type="button" data-lang="ps"><span class="lang-code">PS</span> پښتو</button></li>
+            <li><button type="button" data-lang="fa"><span class="lang-code">DR</span> دری</button></li>
+            <li><button type="button" data-lang="en"><span class="lang-code">EN</span> English</button></li>
+          </ul>
+        </div>
+
+        <button class="btn btn-outline" id="loginBtn" type="button">
+          <i class="fa-regular fa-user"></i><span data-i18n="header.login">ننوتل</span>
+        </button>
+        <button class="btn btn-primary" id="postAdBtn" type="button">
+          <i class="fa-solid fa-plus"></i><span data-i18n="header.postAd">اعلان خپور کړه</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero-shape shape-1"></div>
+    <div class="hero-shape shape-2"></div>
+    <div class="hero-shape shape-3"></div>
+    <div class="container hero-content">
+      <span class="hero-badge"><i class="fa-solid fa-location-dot"></i> <span data-i18n="hero.badge">د افغانستان آنلاین بازار</span></span>
+      <h1 data-i18n-html="hero.title">هر څه <span class="highlight">خرڅ کړه</span>،<br>هر څه <span class="highlight">واخله</span></h1>
+      <p data-i18n="hero.desc">موټر، کور او زمکه، مبایل، الکترونیک، کالي او نور – ټول په یوه ځای کې. مستقیم له پلورونکي سره په واټساپ یا تیلیفون اړیکه ونیسه.</p>
+      <div class="hero-btns">
+        <a href="#ads" class="btn btn-light"><i class="fa-solid fa-bag-shopping"></i> <span data-i18n="hero.btnAds">اعلانونه وګوره</span></a>
+        <a href="#categories" class="btn btn-ghost-light"><i class="fa-solid fa-layer-group"></i> <span data-i18n="hero.btnCats">کټګورۍ</span></a>
+      </div>
+      <div class="hero-stats">
+        <div><strong id="statAds">0</strong><span data-i18n="hero.statAds">اعلانونه</span></div>
+        <div><strong id="statCats">0</strong><span data-i18n="hero.statCats">کټګورۍ</span></div>
+        <div><strong>34</strong><span data-i18n="hero.statProv">ولایتونه</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORIES ===== -->
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="cats.title">کټګورۍ</h2>
+        <p data-i18n="cats.sub">خپله خوښه کټګوري انتخاب کړه او اعلانونه وګوره</p>
+      </div>
+      <div class="categories-grid" id="categoriesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== ADS + FILTERS ===== -->
+  <section class="section ads-section" id="ads">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="ads.title">اعلانونه</h2>
+        <p data-i18n="ads.sub">وروستي خپاره شوي اعلانونه</p>
+      </div>
+
+      <div class="filters" id="filters">
+        <div class="filter-group">
+          <label><i class="fa-solid fa-layer-group"></i> <span data-i18n="filter.category">کټګوري</span></label>
+          <select id="filterCategory"><option value="" data-i18n="filter.allCats">ټولې کټګورۍ</option></select>
+        </div>
+        <div class="filter-group">
+          <label><i class="fa-solid fa-location-dot"></i> <span data-i18n="filter.city">ولایت</span></label>
+          <select id="filterCity"><option value="" data-i18n="filter.allCities">ټول ولایتونه</option></select>
+        </div>
+        <div class="filter-group">
+          <label><i class="fa-solid fa-money-bill-wave"></i> <span data-i18n="filter.price">قیمت (افغانۍ)</span></label>
+          <div class="price-range">
+            <input type="number" id="filterMin" data-i18n-placeholder="filter.min" placeholder="له" min="0">
+            <input type="number" id="filterMax" data-i18n-placeholder="filter.max" placeholder="تر" min="0">
+          </div>
+        </div>
+        <div class="filter-group">
+          <label><i class="fa-solid fa-arrow-down-wide-short"></i> <span data-i18n="filter.sort">ترتیب</span></label>
+          <select id="filterSort">
+            <option value="newest" data-i18n="filter.newest">تر ټولو نوي</option>
+            <option value="cheap" data-i18n="filter.cheap">ارزانه لومړی</option>
+            <option value="expensive" data-i18n="filter.expensive">قیمتي لومړی</option>
+          </select>
+        </div>
+        <label class="filter-check">
+          <input type="checkbox" id="filterDelivery">
+          <span><i class="fa-solid fa-truck-fast"></i> <span data-i18n="filter.delivery">یوازې ډیلیوري لرونکي</span></span>
+        </label>
+        <button class="btn btn-ghost" id="resetFilters" type="button">
+          <i class="fa-solid fa-rotate-left"></i> <span data-i18n="filter.reset">پاکول</span>
+        </button>
+      </div>
+
+      <div class="results-bar">
+        <span id="resultsCount"></span>
+        <div class="active-chips" id="activeChips"></div>
+      </div>
+
+      <div class="ads-grid" id="adsGrid"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <i class="fa-regular fa-face-frown"></i>
+        <h3 data-i18n="empty.title">هیڅ اعلان ونه موندل شو</h3>
+        <p data-i18n="empty.sub">لټون یا فلټر بدل کړه</p>
+        <button class="btn btn-primary" id="emptyReset" type="button" data-i18n="empty.btn">ټول اعلانونه وګوره</button>
+      </div>
+
+      <div class="load-more-wrap">
+        <button class="btn btn-outline" id="loadMoreBtn" type="button">
+          <i class="fa-solid fa-angles-down"></i> <span data-i18n="ads.loadMore">نور اعلانونه</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT US ===== -->
+  <section class="section about" id="about">
+    <div class="container about-inner">
+      <div class="about-text">
+        <span class="section-tag" data-i18n="about.tag">زموږ په اړه</span>
+        <h2 data-i18n="about.title">Market AFG څه شی دی؟</h2>
+        <p data-i18n="about.desc">Market AFG د افغانستان آنلاین بازار دی چې هر څوک پکې خپل توکي په اسانۍ خرڅولی او پېرودلی شي. موږ غواړو پلورونکي او پېرودونکي په ټول هېواد کې په یوه باوري او ساده پلیټفارم کې سره ونښلوو.</p>
+        <ul class="about-features">
+          <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="about.f1">د اعلان خپرول وړیا او اسانه</span></li>
+          <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="about.f2">مستقیمه اړیکه په واټساپ او تیلیفون</span></li>
+          <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="about.f3">تر ۱۰ عکسونو پورې د هر اعلان لپاره</span></li>
+          <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="about.f4">د ډیلیوري معلومات له اعلان سره</span></li>
+        </ul>
+      </div>
+      <div class="about-cards">
+        <div class="about-card">
+          <i class="fa-solid fa-shield-halved"></i>
+          <h3 data-i18n="about.c1t">باوري</h3>
+          <p data-i18n="about.c1d">هر اعلان له خپرېدو مخکې کتل کېږي</p>
+        </div>
+        <div class="about-card">
+          <i class="fa-solid fa-bolt"></i>
+          <h3 data-i18n="about.c2t">چټک</h3>
+          <p data-i18n="about.c2d">په څو ثانیو کې پلورونکي ته ورسېږه</p>
+        </div>
+        <div class="about-card">
+          <i class="fa-solid fa-mobile-screen"></i>
+          <h3 data-i18n="about.c3t">هر ځای</h3>
+          <p data-i18n="about.c3d">په مبایل او کمپیوټر کې په بشپړه توګه کار کوي</p>
+        </div>
+        <div class="about-card">
+          <i class="fa-solid fa-hand-holding-dollar"></i>
+          <h3 data-i18n="about.c4t">وړیا</h3>
+          <p data-i18n="about.c4d">د پلور او پیرود لپاره هیڅ فیس نشته</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER / CONTACT ===== -->
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-col footer-about">
+        <a href="#home" class="logo">
+          <span class="logo-icon"><i class="fa-solid fa-store"></i></span>
+          <span class="logo-text">Market <span>AFG</span></span>
+        </a>
+        <p data-i18n="footer.desc">د افغانستان آنلاین بازار – هر څه خرڅ کړه، هر څه واخله.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.links">چټک لینکونه</h4>
+        <ul>
+          <li><a href="#home" data-i18n="nav.home">کور</a></li>
+          <li><a href="#ads" data-i18n="nav.ads">اعلانونه</a></li>
+          <li><a href="#categories" data-i18n="nav.categories">کټګورۍ</a></li>
+          <li><a href="#about" data-i18n="nav.about">زموږ په اړه</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.cats">کټګورۍ</h4>
+        <ul id="footerCats"></ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.contact">اړیکه</h4>
+        <ul class="contact-list">
+          <li><i class="fa-brands fa-whatsapp"></i><a href="https://wa.me/93700000000" target="_blank" rel="noopener">+93 700 000 000</a></li>
+          <li><i class="fa-solid fa-phone"></i><a href="tel:+93700000000">+93 700 000 000</a></li>
+          <li><i class="fa-solid fa-envelope"></i><a href="mailto:info@marketafg.com">info@marketafg.com</a></li>
+          <li><i class="fa-solid fa-location-dot"></i><span data-i18n="footer.address">کابل، افغانستان</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© <span id="year"></span> Market AFG – <span data-i18n="footer.rights">ټول حقوق خوندي دي</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== AD DETAIL MODAL ===== -->
+  <div class="modal" id="adModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="ad-detail" id="adDetail"></div>
+    </div>
+  </div>
+
+  <!-- ===== LIGHTBOX (FULL IMAGE + ZOOM) ===== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous"><i class="fa-solid fa-chevron-right"></i></button>
+    <div class="lb-stage" id="lbStage">
+      <img id="lbImage" src="" alt="">
+    </div>
+    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next"><i class="fa-solid fa-chevron-left"></i></button>
+    <div class="lb-counter" id="lbCounter"></div>
+    <div class="lb-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> <span data-i18n="lb.hint">د زوم لپاره عکس کلک کړه</span></div>
+  </div>
+
+  <!-- ===== LOGIN / REGISTER MODAL ===== -->
+  <div class="modal" id="authModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="auth-head">
+        <span class="logo-icon"><i class="fa-solid fa-store"></i></span>
+        <h3 data-i18n="auth.welcome">Market AFG ته ښه راغلاست</h3>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login" type="button" data-i18n="auth.login">ننوتل</button>
+        <button class="auth-tab" data-tab="register" type="button" data-i18n="auth.register">نوی حساب</button>
+      </div>
+      <form class="auth-form" id="loginForm">
+        <div class="form-group">
+          <label data-i18n="auth.email">ایمیل</label>
+          <input type="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="auth.password">پټنوم</label>
+          <input type="password" name="password" placeholder="••••••••" required>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" data-i18n="auth.loginBtn">ننوتل</button>
+      </form>
+      <form class="auth-form" id="registerForm" hidden>
+        <div class="form-group">
+          <label data-i18n="auth.name">بشپړ نوم</label>
+          <input type="text" name="name" data-i18n-placeholder="auth.namePh" placeholder="ستا نوم" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="auth.email">ایمیل</label>
+          <input type="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="auth.phone">د مبایل شمېره</label>
+          <input type="tel" name="phone" placeholder="07xxxxxxxx" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="auth.password">پټنوم</label>
+          <input type="password" name="password" data-i18n-placeholder="auth.passPh" placeholder="لږ تر لږه ۶ توري" minlength="6" required>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" data-i18n="auth.registerBtn">حساب جوړ کړه</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== TOAST + BACK TO TOP ===== -->
+  <div class="toast" id="toast"></div>
+  <button class="back-top" id="backTop" type="button" aria-label="Top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

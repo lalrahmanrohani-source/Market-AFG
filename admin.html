@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | Market AFG</title>
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="adm">
+
+  <!-- ===== GATE: ننوتل / اجازه نشته ===== -->
+  <div class="adm-gate" id="gate">
+    <div class="adm-gate-card">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-store"></i></span>
+        <span class="logo-text">Market <span>AFG</span></span>
+      </a>
+      <h1 data-tx="gate.title">ادمین پینل</h1>
+
+      <div class="adm-gate-loading" id="gateLoading">
+        <i class="fa-solid fa-circle-notch fa-spin"></i> <span data-tx="common.loading">انتظار وکړه...</span>
+      </div>
+
+      <div id="gateLogin" hidden>
+        <p class="adm-gate-sub" data-tx="gate.sub">د ادمین ایمیل او پټنوم ولیکه</p>
+        <p class="form-error" id="authError" hidden></p>
+        <form class="auth-form" id="loginForm">
+          <div class="form-group">
+            <label data-tx="gate.email">ایمیل</label>
+            <input type="email" name="email" placeholder="admin@example.com" autocomplete="email" required>
+          </div>
+          <div class="form-group">
+            <label data-tx="gate.password">پټنوم</label>
+            <input type="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit"><i class="fa-solid fa-right-to-bracket"></i> <span data-tx="gate.loginBtn">ننوتل</span></button>
+        </form>
+      </div>
+
+      <div id="gateDenied" hidden>
+        <div class="adm-denied"><i class="fa-solid fa-lock"></i></div>
+        <p class="adm-gate-sub" data-tx="gate.denied">دا حساب ادمین نه دی.</p>
+        <p class="adm-hint" id="gateWho"></p>
+        <button class="btn btn-outline btn-block" type="button" id="gateLogout"><i class="fa-solid fa-right-from-bracket"></i> <span data-tx="top.logout">وتل</span></button>
+      </div>
+
+      <a href="index.html" class="adm-gate-back"><i class="fa-solid fa-arrow-right adm-back-icon"></i> <span data-tx="gate.backSite">سایټ ته بېرته</span></a>
+    </div>
+  </div>
+
+  <!-- ===== APP SHELL ===== -->
+  <div class="adm-shell" id="shell" hidden>
+
+    <!-- Top bar -->
+    <header class="adm-top">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-store"></i></span>
+        <span class="logo-text">Market <span>AFG</span></span>
+      </a>
+      <span class="adm-tag">ADMIN</span>
+      <div class="adm-top-actions">
+        <div class="lang-switch" id="langSwitch">
+          <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false">
+            <i class="fa-solid fa-globe"></i>
+            <span id="langCurrent">پښتو</span>
+            <i class="fa-solid fa-chevron-down lang-caret"></i>
+          </button>
+          <ul class="lang-menu" id="langMenu">
+            <li><button type="button" data-lang="ps"><span class="lang-code">PS</span> پښتو</button></li>
+            <li><button type="button" data-lang="fa"><span class="lang-code">DR</span> دری</button></li>
+            <li><button type="button" data-lang="en"><span class="lang-code">EN</span> English</button></li>
+          </ul>
+        </div>
+        <a href="index.html" target="_blank" rel="noopener" class="btn btn-outline btn-sm adm-site-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-tx="top.site">سایټ</span></a>
+        <div class="adm-user"><span class="user-avatar" id="admAvatar">A</span><span class="adm-user-name" id="admName"></span></div>
+        <button class="btn btn-ghost btn-sm" type="button" id="admLogout" data-tx-title="top.logout" title="وتل"><i class="fa-solid fa-right-from-bracket"></i></button>
+      </div>
+    </header>
+
+    <!-- Side navigation (په مبایل کې لاندې ټب‌بار کېږي) -->
+    <aside class="adm-side">
+      <nav class="adm-nav" id="admNav">
+        <button type="button" class="active" data-view="dashboard"><i class="fa-solid fa-gauge-high"></i><span data-tx="nav.dashboard">ډشبورډ</span></button>
+        <button type="button" data-view="ads"><i class="fa-solid fa-rectangle-list"></i><span data-tx="nav.ads">اعلانونه</span><b class="adm-badge" id="pendingBadge" hidden>0</b></button>
+        <button type="button" data-view="editor" data-new="1"><i class="fa-solid fa-circle-plus"></i><span data-tx="nav.newAd">نوی اعلان</span></button>
+        <button type="button" data-view="users"><i class="fa-solid fa-users"></i><span data-tx="nav.users">کاروونکي</span></button>
+        <button type="button" data-view="settings"><i class="fa-solid fa-gear"></i><span data-tx="nav.settings">تنظیمات</span></button>
+      </nav>
+    </aside>
+
+    <main class="adm-main">
+
+      <!-- ===== DASHBOARD ===== -->
+      <section class="adm-view" id="view-dashboard">
+        <div class="adm-head">
+          <h2 data-tx="dash.title">ډشبورډ</h2>
+          <button class="btn btn-outline btn-sm" type="button" id="refreshBtn"><i class="fa-solid fa-rotate"></i> <span data-tx="common.refresh">تازه کول</span></button>
+        </div>
+        <div class="adm-stats" id="stats"></div>
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <h3><i class="fa-solid fa-hourglass-half"></i> <span data-tx="dash.pending">د تایید په انتظار</span></h3>
+            <button class="btn btn-ghost btn-sm" type="button" id="dashAllPending" data-tx="dash.viewAll">ټول وګوره</button>
+          </div>
+          <div class="adm-list" id="dashPending"></div>
+        </div>
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <h3><i class="fa-solid fa-user-plus"></i> <span data-tx="dash.recentUsers">نوي کاروونکي</span></h3>
+            <button class="btn btn-ghost btn-sm" type="button" id="dashAllUsers" data-tx="dash.viewAll">ټول وګوره</button>
+          </div>
+          <div class="adm-list" id="dashUsers"></div>
+        </div>
+      </section>
+
+      <!-- ===== ADS ===== -->
+      <section class="adm-view" id="view-ads" hidden>
+        <div class="adm-head">
+          <h2 data-tx="ads.title">اعلانونه</h2>
+          <button class="btn btn-primary btn-sm" type="button" id="adsNewBtn"><i class="fa-solid fa-plus"></i> <span data-tx="nav.newAd">نوی اعلان</span></button>
+        </div>
+        <div class="adm-tabs" id="statusTabs">
+          <button type="button" class="active" data-status=""><span data-tx="status.all">ټول</span> <b>0</b></button>
+          <button type="button" data-status="pending"><span data-tx="status.pending">په انتظار</span> <b>0</b></button>
+          <button type="button" data-status="approved"><span data-tx="status.approved">تایید شوي</span> <b>0</b></button>
+          <button type="button" data-status="rejected"><span data-tx="status.rejected">رد شوي</span> <b>0</b></button>
+          <button type="button" data-status="sold"><span data-tx="status.sold">خرڅ شوي</span> <b>0</b></button>
+        </div>
+        <div class="adm-filters">
+          <div class="search-bar adm-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="adsSearch" data-tx-ph="ads.search" placeholder="لټون: عنوان، پلورونکی، نمبر...">
+          </div>
+          <select id="adsCat"><option value="" data-tx="ads.allCats">ټولې کټګورۍ</option></select>
+          <select id="adsProv"><option value="" data-tx="ads.allProv">ټول ولایتونه</option></select>
+        </div>
+        <div class="adm-list" id="adsList"></div>
+        <p class="adm-empty" id="adsEmpty" hidden><i class="fa-regular fa-folder-open"></i> <span data-tx="ads.empty">هیڅ اعلان نشته</span></p>
+      </section>
+
+      <!-- ===== AD EDITOR (نوی اعلان / سمول) ===== -->
+      <section class="adm-view" id="view-editor" hidden>
+        <div class="adm-head">
+          <h2 id="editorTitle">نوی اعلان</h2>
+          <button class="btn btn-ghost btn-sm" type="button" id="editorBack"><i class="fa-solid fa-arrow-right adm-back-icon"></i> <span data-tx="common.back">بېرته</span></button>
+        </div>
+
+        <form id="adForm" class="adm-form" autocomplete="off" novalidate>
+
+          <div class="adm-card">
+            <h3 class="adm-card-title"><i class="fa-solid fa-circle-info"></i> <span data-tx="ed.basic">اصلي معلومات</span></h3>
+            <div class="adm-grid">
+              <div class="form-group">
+                <label data-tx="ed.category">کټګوري</label>
+                <select name="category_id" id="edCat"></select>
+              </div>
+              <div class="form-group">
+                <label data-tx="ed.province">ولایت</label>
+                <select name="province_id" id="edProv"></select>
+              </div>
+              <div class="form-group">
+                <label data-tx="ed.status">حالت</label>
+                <select name="status" id="edStatus">
+                  <option value="approved" data-tx="status.approved">تایید شوی</option>
+                  <option value="pending" data-tx="status.pending">په انتظار</option>
+                  <option value="rejected" data-tx="status.rejected">رد شوی</option>
+                  <option value="sold" data-tx="status.sold">خرڅ شوی</option>
+                </select>
+              </div>
+              <label class="filter-check adm-check">
+                <input type="checkbox" name="featured">
+                <span><i class="fa-solid fa-star"></i> <span data-tx="ed.featured">ځانګړی (لومړی ښودل کېږي)</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="adm-card">
+            <h3 class="adm-card-title"><i class="fa-solid fa-language"></i> <span data-tx="ed.titles">عنوان او تفصیل</span></h3>
+            <p class="adm-hint" data-tx="ed.titlesHint">لږ تر لږه یوه ژبه ډکه کړه – نورې ژبې اختیاري دي (که خالي وي، همغه ډکه ژبه هر چا ته ښودل کېږي).</p>
+            <div class="adm-grid adm-grid-3">
+              <div class="form-group"><label>عنوان – پښتو</label><input type="text" name="title_ps" maxlength="140"></div>
+              <div class="form-group"><label>عنوان – دری</label><input type="text" name="title_fa" maxlength="140"></div>
+              <div class="form-group"><label>Title – English</label><input type="text" name="title_en" maxlength="140" dir="ltr"></div>
+              <div class="form-group"><label>تفصیل – پښتو</label><textarea name="desc_ps" rows="4"></textarea></div>
+              <div class="form-group"><label>تفصیل – دری</label><textarea name="desc_fa" rows="4"></textarea></div>
+              <div class="form-group"><label>Description – English</label><textarea name="desc_en" rows="4" dir="ltr"></textarea></div>
+            </div>
+          </div>
+
+          <div class="adm-card">
+            <h3 class="adm-card-title"><i class="fa-solid fa-money-bill-wave"></i> <span data-tx="ed.price">قیمت او ډیلیوري</span></h3>
+            <div class="adm-grid adm-grid-3">
+              <div class="form-group">
+                <label data-tx="ed.priceVal">قیمت</label>
+                <input type="number" name="price" min="0" step="any" data-tx-ph="ed.pricePh" placeholder="خالي = د خبرو وړ، 0 = وړیا">
+              </div>
+              <div class="form-group">
+                <label data-tx="ed.currency">پیسې</label>
+                <select name="currency">
+                  <option value="AFN">AFN – افغانۍ</option>
+                  <option value="USD">USD – ډالر $</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label data-tx="ed.per">د وخت په حساب</label>
+                <select name="per">
+                  <option value="" data-tx="ed.perNone">نه (یو ځلي قیمت)</option>
+                  <option value="unit.month" data-tx="ed.perMonth">په میاشت (کرایه / معاش)</option>
+                </select>
+              </div>
+            </div>
+            <div class="adm-checks">
+              <label class="filter-check adm-check">
+                <input type="checkbox" name="negotiable">
+                <span><i class="fa-solid fa-handshake"></i> <span data-tx="ed.negotiable">د خبرو وړ</span></span>
+              </label>
+              <label class="filter-check adm-check">
+                <input type="checkbox" name="delivery">
+                <span><i class="fa-solid fa-truck-fast"></i> <span data-tx="ed.delivery">ډیلیوري شته</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h3><i class="fa-regular fa-images"></i> <span data-tx="ed.images">عکسونه</span></h3>
+              <span class="adm-hint" id="imgCount">0 / 10</span>
+            </div>
+            <div class="adm-drop" id="imgDrop">
+              <input type="file" id="imgInput" accept="image/*" multiple hidden>
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <p data-tx="ed.imgDrop">عکسونه دلته راکش کړه یا تڼۍ کلک کړه (تر ۱۰ عکسونو، پخپله کوچني کېږي)</p>
+              <button type="button" class="btn btn-outline btn-sm" id="imgPick"><i class="fa-solid fa-images"></i> <span data-tx="ed.imgPick">عکسونه انتخاب کړه</span></button>
+            </div>
+            <div class="adm-thumbs" id="imgThumbs"></div>
+            <div class="adm-url-add">
+              <input type="url" id="imgUrl" placeholder="https://..." dir="ltr">
+              <button type="button" class="btn btn-ghost btn-sm" id="imgUrlAdd"><i class="fa-solid fa-link"></i> <span data-tx="ed.imgUrlAdd">د لینک له لارې اضافه کړه</span></button>
+            </div>
+          </div>
+
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h3><i class="fa-solid fa-list-check"></i> <span data-tx="ed.specs">مشخصات</span></h3>
+              <button type="button" class="btn btn-outline btn-sm" id="specAdd"><i class="fa-solid fa-plus"></i> <span data-tx="ed.specAdd">مشخصه اضافه کړه</span></button>
+            </div>
+            <div class="adm-specs" id="specRows"></div>
+          </div>
+
+          <div class="adm-card">
+            <h3 class="adm-card-title"><i class="fa-solid fa-user-tag"></i> <span data-tx="ed.seller">پلورونکی</span></h3>
+            <div class="adm-grid">
+              <div class="form-group"><label data-tx="ed.sellerName">نوم</label><input type="text" name="seller_name" maxlength="80"></div>
+              <div class="form-group">
+                <label data-tx="ed.sellerType">ډول</label>
+                <select name="seller_type">
+                  <option value="private" data-tx="ed.private">شخصي پلورونکی</option>
+                  <option value="shop" data-tx="ed.shop">پلورنځی</option>
+                </select>
+              </div>
+              <div class="form-group"><label data-tx="ed.sellerPhone">د زنګ شمېره</label><input type="tel" name="seller_phone" placeholder="+93700000000"></div>
+              <div class="form-group"><label data-tx="ed.sellerWa">واټساپ شمېره</label><input type="tel" name="seller_whatsapp" placeholder="+93700000000"></div>
+            </div>
+            <p class="adm-hint" data-tx="ed.phoneHint">که شمېرې خالي وي، د سایټ عمومي شمېرې (تنظیمات) کارول کېږي.</p>
+            <label class="filter-check adm-check">
+              <input type="checkbox" name="seller_verified">
+              <span><i class="fa-solid fa-circle-check"></i> <span data-tx="ed.verified">تایید شوی پلورونکی ✓</span></span>
+            </label>
+          </div>
+
+          <div class="adm-actions">
+            <button type="submit" class="btn btn-primary" id="adSave"><i class="fa-solid fa-floppy-disk"></i> <span data-tx="common.save">ثبت کړه</span></button>
+            <button type="button" class="btn btn-outline" id="adCancel" data-tx="common.cancel">لغوه</button>
+            <button type="button" class="btn btn-danger" id="adDelete" hidden><i class="fa-solid fa-trash"></i> <span data-tx="common.delete">حذف</span></button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ===== USERS ===== -->
+      <section class="adm-view" id="view-users" hidden>
+        <div class="adm-head">
+          <h2 data-tx="users.title">کاروونکي</h2>
+          <div class="search-bar adm-search adm-search-sm">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="usersSearch" data-tx-ph="users.search" placeholder="نوم، ایمیل، شمېره...">
+          </div>
+        </div>
+        <div class="adm-list" id="usersList"></div>
+        <p class="adm-hint" data-tx="users.hint">د کاروونکي بشپړ حذف یوازې له Supabase → Authentication → Users څخه کېږي.</p>
+      </section>
+
+      <!-- ===== SETTINGS ===== -->
+      <section class="adm-view" id="view-settings" hidden>
+        <div class="adm-head">
+          <h2 data-tx="settings.title">تنظیمات</h2>
+        </div>
+        <form id="settingsForm" class="adm-form" autocomplete="off">
+          <div class="adm-card">
+            <h3 class="adm-card-title"><i class="fa-solid fa-address-book"></i> <span data-tx="settings.contact">د اړیکې معلومات</span></h3>
+            <div class="adm-grid">
+              <div class="form-group"><label data-tx="settings.siteName">د سایټ نوم</label><input type="text" name="site_name"></div>
+              <div class="form-group"><label data-tx="settings.whatsapp">واټساپ شمېره</label><input type="tel" name="whatsapp" placeholder="+93700000000"></div>
+              <div class="form-group"><label data-tx="settings.phone">د زنګ شمېره</label><input type="tel" name="phone" placeholder="+93700000000"></div>
+              <div class="form-group"><label data-tx="settings.email">ایمیل</label><input type="email" name="email" placeholder="info@marketafg.com"></div>
+            </div>
+            <p class="adm-hint" data-tx="settings.phoneHint">شمېرې له +93 سره او بې فاصلې ولیکه. دا شمېرې په فوټر او په هغو اعلانونو کې کارول کېږي چې خپله شمېره نه لري.</p>
+          </div>
+          <div class="adm-card">
+            <h3 class="adm-card-title"><i class="fa-solid fa-location-dot"></i> <span data-tx="settings.address">ادرس</span></h3>
+            <div class="adm-grid adm-grid-3">
+              <div class="form-group"><label>پښتو</label><input type="text" name="address_ps"></div>
+              <div class="form-group"><label>دری</label><input type="text" name="address_fa"></div>
+              <div class="form-group"><label>English</label><input type="text" name="address_en" dir="ltr"></div>
+            </div>
+          </div>
+          <div class="adm-card">
+            <h3 class="adm-card-title"><i class="fa-solid fa-share-nodes"></i> <span data-tx="settings.social">ټولنیزې شبکې (بشپړ لینک؛ خالي = په سایټ کې پټ)</span></h3>
+            <div class="adm-grid">
+              <div class="form-group"><label><i class="fa-brands fa-facebook"></i> Facebook</label><input type="url" name="facebook" placeholder="https://facebook.com/..." dir="ltr"></div>
+              <div class="form-group"><label><i class="fa-brands fa-instagram"></i> Instagram</label><input type="url" name="instagram" placeholder="https://instagram.com/..." dir="ltr"></div>
+              <div class="form-group"><label><i class="fa-brands fa-tiktok"></i> TikTok</label><input type="url" name="tiktok" placeholder="https://tiktok.com/@..." dir="ltr"></div>
+              <div class="form-group"><label><i class="fa-brands fa-youtube"></i> YouTube</label><input type="url" name="youtube" placeholder="https://youtube.com/@..." dir="ltr"></div>
+            </div>
+          </div>
+          <div class="adm-card">
+            <h3 class="adm-card-title"><i class="fa-solid fa-sliders"></i> <span data-tx="settings.other">نور</span></h3>
+            <div class="adm-grid">
+              <div class="form-group"><label data-tx="settings.usdRate">د ډالر نرخ (۱ ډالر = څو افغانۍ)</label><input type="number" name="usd_rate" min="1" step="any"></div>
+              <label class="filter-check adm-check">
+                <input type="checkbox" name="auto_approve">
+                <span><i class="fa-solid fa-bolt"></i> <span data-tx="settings.autoApprove">د مشتریانو اعلانونه بې له تایید څخه خپاره شي</span></span>
+              </label>
+            </div>
+            <p class="adm-hint" data-tx="settings.autoHint">بند (سپارښتنه): د مشتري هر اعلان لومړی «په انتظار» کې راځي او ته یې تایید یا ردوې.</p>
+          </div>
+          <div class="adm-actions">
+            <button type="submit" class="btn btn-primary" id="settingsSave"><i class="fa-solid fa-floppy-disk"></i> <span data-tx="common.save">ثبت کړه</span></button>
+          </div>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- ژبې · د کاروونکي حساب · ادمین منطق -->
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -457,4 +457,182 @@
   });
 
   /* ===== د برخې ۳ پای — برخه ۴ همدلته لاندې پیسټ کړه ===== */
-  
+    /* =========================================================
+     js/post.js — برخه ۴ له ۴ (وروستۍ): مشخصات · چک · لېږل · تڼۍ · حساب · ژبه · پیل
+     ========================================================= */
+
+  /* ---------- 13. Specs (مشخصات – اختیاري) ---------- */
+  let specRev = {};
+  function buildSpecValues() {                               // د ارزښتونو وړاندیز لیست (نوی، کارول شوی...) + د ژباړې نقشه
+    let dl = document.getElementById('pfSpecValues');
+    if (!dl) { dl = document.createElement('datalist'); dl.id = 'pfSpecValues'; document.body.appendChild(dl); }
+    specRev = {};
+    dl.innerHTML = SPEC_VALUES.map((k) => { const l = I18N.t(k); specRev[norm(l)] = k; return '<option value="' + esc(l) + '"></option>'; }).join('');
+  }
+  function specRowHTML(s) {
+    const key = (s && s[0]) || SPEC_KEYS[0];
+    let val = s ? s[1] : '';
+    if (val && typeof val === 'object') val = pick(val);
+    else if (typeof val === 'string' && val.indexOf('spec.') === 0) val = I18N.t(val);
+    const unit = (s && s[2]) || '';
+    return '<div class="pf-spec">' +
+      '<select class="pf-spec-key" aria-label="' + esc(tx('specs')) + '">' +
+        SPEC_KEYS.map((k) => '<option value="' + k + '"' + (k === key ? ' selected' : '') + '>' + esc(I18N.t('spec.' + k)) + '</option>').join('') +
+      '</select>' +
+      '<input class="pf-spec-val" type="text" list="pfSpecValues" maxlength="60" value="' + esc(val == null ? '' : val) + '" placeholder="' + esc(tx('specValue')) + '">' +
+      '<select class="pf-spec-unit">' +
+        UNITS.map((u) => '<option value="' + u + '"' + (u === unit ? ' selected' : '') + '>' + esc(u ? I18N.t(u) : tx('noUnit')) + '</option>').join('') +
+      '</select>' +
+      '<button type="button" data-spec="remove" aria-label="' + esc(tx('remove')) + '"><i class="fa-solid fa-xmark"></i></button>' +
+    '</div>';
+  }
+  function renderSpecs(specs) {
+    if (!modal) return;
+    $('#pfSpecs', modal).innerHTML = (Array.isArray(specs) ? specs : []).slice(0, MAX_SPECS).map(specRowHTML).join('');
+  }
+  function collectSpecs() {
+    if (!modal) return [];
+    return $$('#pfSpecs .pf-spec', modal).map((row) => {
+      const key = row.querySelector('.pf-spec-key').value, unit = row.querySelector('.pf-spec-unit').value;
+      let val = row.querySelector('.pf-spec-val').value.trim();
+      if (!val) return null;
+      if (specRev[norm(val)]) val = specRev[norm(val)];                            // «نوی» → spec.new (په ۳ ژبو ښودل کېږي)
+      else if (unit && /^\d+(\.\d+)?$/.test(toEn(val))) val = Number(toEn(val));   // 95000 + واحد → شمېره
+      return unit ? [key, val, unit] : [key, val];
+    }).filter(Boolean).slice(0, MAX_SPECS);
+  }
+  function addSpecRow() {
+    const box = $('#pfSpecs', modal);
+    if (box.children.length >= MAX_SPECS) return;
+    box.insertAdjacentHTML('beforeend', specRowHTML(null));
+    const inp = box.lastElementChild.querySelector('.pf-spec-val');
+    if (inp) inp.focus();
+    state.dirty = true;
+  }
+  document.addEventListener('click', (e) => {
+    if (!state.open) return;
+    if (e.target.closest('#pfSpecAdd')) { addSpecRow(); return; }
+    const rm = e.target.closest('#pfSpecs [data-spec="remove"]');
+    if (rm) { rm.closest('.pf-spec').remove(); state.dirty = true; }
+  });
+  document.addEventListener('keydown', (e) => {               // Enter په مشخصه کې = نوې کرښه (نه لېږل)
+    if (state.open && e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.closest('#pfSpecs')) { e.preventDefault(); addSpecRow(); }
+  });
+
+  /* ---------- 14. Dirty tracking (د بندولو پر مهال پوښتنه) ---------- */
+  ['input', 'change'].forEach((ev) => document.addEventListener(ev, (e) => {
+    if (state.open && e.target.closest && e.target.closest('#postForm')) state.dirty = true;
+  }));
+
+  /* ---------- 15. Notify (اوږد پیغام) ---------- */
+  let toastTimer;
+  function notify(msg, type, ms) {
+    const tt = document.getElementById('toast');
+    if (!tt) return;
+    const icon = type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info';
+    tt.className = 'toast' + (type ? ' ' + type : '');
+    tt.innerHTML = '<i class="fa-solid ' + icon + '"></i><span></span>';
+    tt.querySelector('span').textContent = msg;
+    void tt.offsetWidth;
+    tt.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => tt.classList.remove('show'), ms || 3200);
+  }
+
+  /* ---------- 16. Submit (ډیټابیس ته لېږل) ---------- */
+  async function submit() {
+    if (state.sending || !modal) return;
+    if (!AUTH.loggedIn) { closeForm(true); state.pendingOpen = true; AUTH.openAuth('login'); return; }
+    if (state.uploads > 0) { showError(tx('errUploading')); return; }
+    const v   = (n) => { const el = F(n); return el ? String(el.value == null ? '' : el.value).trim() : ''; };
+    const chk = (n) => { const el = F(n); return !!(el && el.checked); };
+    const cat = v('category_id'), prov = v('province_id'), title = v('title');
+    const phone = normPhone(v('seller_phone'));
+    const waRaw = v('seller_whatsapp'), wa = waRaw ? normPhone(waRaw) : null;
+    if (!cat || !prov)            { showError(tx('errCat'));   F(cat ? 'province_id' : 'category_id').focus(); return; }
+    if (title.length < 5)         { showError(tx('errTitle')); F('title').focus(); return; }
+    if (!phone || (waRaw && !wa)) { showError(tx('errPhone')); F(phone ? 'seller_whatsapp' : 'seller_phone').focus(); return; }
+
+    const p = toEn(v('price')), pn = Number(p);
+    const body = {
+      user_id: AUTH.user.id,
+      category_id: cat, province_id: prov,
+      status: 'pending',                                      // ادمین یې په پینل کې تاییدوي (یا auto_approve)
+      price: (p === '' || !isFinite(pn) || pn < 0) ? null : pn,
+      currency: v('currency') || 'AFN',
+      per: v('per') || null,
+      negotiable: chk('negotiable'),
+      delivery: chk('delivery'),
+      images: state.images.filter((x) => x.status === 'done' && x.url).map((x) => x.url),
+      specs: collectSpecs(),
+      seller_name: v('seller_name') || null,
+      seller_type: 'private',
+      seller_phone: phone,
+      seller_whatsapp: wa
+    };
+    body['title_' + I18N.lang] = title;                      // په اوسنۍ ژبه – ادمین نورې ژبې ورزیاتولی شي
+    if (v('desc')) body['desc_' + I18N.lang] = v('desc');
+
+    const btn = $('#pfSubmit', modal);
+    state.sending = true;
+    btn.classList.add('loading');
+    showError('');
+    try {
+      const r = await AUTH.rest('POST', 'ads', body, 'return=representation');
+      const row = Array.isArray(r) ? r[0] : r;
+      state.images.forEach((x) => { if (x.tempUrl) URL.revokeObjectURL(x.tempUrl); });
+      state.images = [];                                      // عکسونه اوس د اعلان دي – له بکس څخه نه پاکېږي
+      state.dirty = false;
+      closeForm(true);
+      if (row && row.status === 'approved') {                 // auto_approve فعال و → سمدستي خپور شو
+        notify(tx('published'), 'success', 4000);
+        setTimeout(() => { location.hash = '#ad-' + row.id; location.reload(); }, 1200);
+      } else {
+        notify(tx('sent'), 'success', 6000);
+      }
+    } catch (e) {
+      console.error('[post] submit:', e);
+      showError(tx('errGeneric', { e: errMsg(e) }));
+    } finally {
+      state.sending = false;
+      btn.classList.remove('loading');
+    }
+  }
+  document.addEventListener('submit', (e) => {
+    if (e.target && e.target.id === 'postForm') { e.preventDefault(); submit(); }
+  });
+  window.addEventListener('beforeunload', (e) => {
+    if (state.open && (state.uploads > 0 || state.sending)) { e.preventDefault(); e.returnValue = ''; }
+  });
+
+  /* ---------- 17. «اعلان خپور کړه» تڼۍ · حساب · ژبه ---------- */
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#postAdBtn, [data-post-ad]')) return;
+    e.preventDefault();
+    e.stopPropagation();                                      // د app.js «راتلونکی قدم» پیغام نور نه ښکاري
+    openForm();
+  }, true);
+  document.addEventListener('click', (e) => {                 // د ننوتلو کړکۍ بې له ننوتلو بنده شوه → فورم پخپله نه خلاصېږي
+    if (e.target.closest('#authModal [data-close]')) state.pendingOpen = false;
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !state.open) state.pendingOpen = false; });
+  document.addEventListener('authchange', (e) => {
+    const user = e.detail && e.detail.user;
+    if (user && state.pendingOpen) { state.pendingOpen = false; setTimeout(openForm, 350); }   // له ننوتلو/راجستر وروسته فورم خلاصېږي
+    if (!user && state.open) closeForm(true);                                                  // ووت → فورم بندېږي
+  });
+  document.addEventListener('langchange', () => {
+    const specs = collectSpecs();                             // لومړی له زړې نقشې سره راټول
+    buildSpecValues();
+    if (!modal) return;
+    applyTx(modal);
+    fillSelects();
+    renderSpecs(specs);
+    renderThumbs();
+  });
+
+  /* ---------- 18. Init & export ---------- */
+  buildSpecValues();
+  global.POST = { open: openForm, close: closeForm, get isOpen() { return state.open; } };
+
+})(window);

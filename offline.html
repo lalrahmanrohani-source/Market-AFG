@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0f766e">
+  <title>آفلاین | Market AFG</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#0b4f49 0%,#0f766e 50%,#0e9488 100%);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;line-height:1.7}
+    .box{max-width:420px;width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:24px;padding:36px 26px 30px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    .logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem;margin-bottom:22px;direction:ltr}
+    .logo span{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:1.2rem}
+    .logo b{color:#fde68a}
+    .icon{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:2.4rem;animation:pulse 1.6s ease-in-out infinite}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+    h1{font-size:1.5rem;font-weight:800;margin-bottom:10px}
+    p{color:rgba(255,255,255,.85);font-size:.98rem;margin-bottom:24px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 20px;border-radius:999px;border:0;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;transition:transform .2s}
+    .btn:active{transform:scale(.97)}
+    .btn-light{background:#fff;color:#0f766e;box-shadow:0 8px 24px rgba(0,0,0,.18);margin-bottom:10px}
+    .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+    .status{margin-top:18px;font-size:.82rem;color:rgba(255,255,255,.7)}
+    .status.on{color:#bbf7d0}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="logo"><span>🛍️</span>Market <b>AFG</b></div>
+    <div class="icon">📡</div>
+    <h1 id="title"></h1>
+    <p id="text"></p>
+    <button class="btn btn-light" id="retry" type="button"></button>
+    <a class="btn btn-ghost" id="home" href="./"></a>
+    <div class="status" id="status"></div>
+  </div>
+  <script>
+  (function () {
+    var T = {
+      ps: { dir: 'rtl', title: 'انټرنیټ نشته', text: 'له انټرنیټ سره اړیکه نشته. کله چې انټرنیټ راشي، دا پاڼه پخپله بیا خلاصېږي – یا «بیا هڅه وکړه» کلک کړه.', retry: 'بیا هڅه وکړه', home: 'کور پاڼه', off: 'آفلاین', on: 'انټرنیټ راغی – پاڼه بیا خلاصېږي...' },
+      fa: { dir: 'rtl', title: 'انترنت قطع است', text: 'اتصال به انترنت برقرار نیست. وقتی انترنت وصل شود، این صفحه خودکار دوباره باز می‌شود – یا «تلاش دوباره» را بزنید.', retry: 'تلاش دوباره', home: 'صفحه اصلی', off: 'آفلاین', on: 'انترنت وصل شد – صفحه دوباره باز می‌شود...' },
+      en: { dir: 'ltr', title: "You're offline", text: 'No internet connection. This page will reload automatically when you are back online – or tap "Try again".', retry: 'Try again', home: 'Home page', off: 'Offline', on: 'Back online – reloading...' }
+    };
+    var lang = 'ps';
+    try { lang = localStorage.getItem('marketafg_lang') || lang; } catch (e) { /* ignore */ }
+    if (!T[lang]) lang = 'ps';
+    var t = T[lang];
+    document.documentElement.lang = lang === 'fa' ? 'fa-AF' : lang;
+    document.documentElement.dir = t.dir;
+    document.getElementById('title').textContent = t.title;
+    document.getElementById('text').textContent = t.text;
+    document.getElementById('retry').textContent = '↻ ' + t.retry;
+    document.getElementById('home').textContent = t.home;
+    var st = document.getElementById('status');
+    st.textContent = t.off;
+    document.getElementById('retry').onclick = function () { location.reload(); };
+    window.addEventListener('online', function () {
+      st.textContent = t.on; st.className = 'status on';
+      setTimeout(function () { location.reload(); }, 800);
+    });
+  })();
+  </script>
+</body>
+</html>

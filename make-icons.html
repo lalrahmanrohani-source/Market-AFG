@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>د اپ آیکونونه | Market AFG</title>
+  <style>
+    *{box-sizing:border-box}
+    body{font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:#f6f8fb;color:#0f172a;margin:0;padding:24px 16px 60px;line-height:1.7}
+    .wrap{max-width:720px;margin:0 auto}
+    h1{font-size:1.45rem;margin:0 0 6px}
+    p{color:#475569;margin:0 0 16px}
+    .all{display:inline-flex;align-items:center;gap:8px;background:#0f766e;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-size:1rem;font-weight:700;cursor:pointer;margin-bottom:20px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px;text-align:center}
+    .card canvas{width:96px;height:96px;border-radius:22px;background:#e2e8f0;display:block;margin:0 auto 10px}
+    .card b{display:block;font-size:.8rem;direction:ltr;word-break:break-all;margin-bottom:8px;font-family:monospace}
+    .card button{background:#ccfbf1;color:#115e59;border:0;border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer;width:100%}
+    .card button.done{background:#dcfce7;color:#166534}
+    .steps{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 18px;margin-top:22px}
+    .steps ol{margin:8px 0 0;padding-inline-start:22px}
+    .steps li{margin-bottom:6px;color:#475569}
+    .err{background:#fee2e2;color:#991b1b;padding:10px 14px;border-radius:10px;display:none;margin-bottom:14px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>د Market AFG د اپ آیکونونه</h1>
+    <p>هره تڼۍ کلک کړه – یو PNG فایل ډاونلوډ کېږي. بیا څلور واړه فایلونه GitHub ته (د ریپازیټوري اصلي فولډر) اپلوډ کړه.</p>
+    <div class="err" id="err">ستونزه: آیکونونه جوړ نه شول – پاڼه ریفرش کړه یا Chrome وکاروه.</div>
+    <button class="all" id="all" type="button">⬇ ټول څلور ډاونلوډ کړه</button>
+    <div class="grid" id="grid"></div>
+    <div class="steps">
+      <b>بیا څه وکړې:</b>
+      <ol>
+        <li>GitHub → Market-AFG اصلي پاڼه → <b>Add file → Upload files</b></li>
+        <li>څلور واړه PNG فایلونه (له Downloads څخه) انتخاب کړه → <b>Commit changes</b></li>
+        <li>۲ دقیقې وروسته په براوزر کې <code>.../Market-AFG/icon-512.png</code> خلاص کړه – لوګو ښکاري</li>
+      </ol>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var DEFS = '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b4f49"/><stop offset=".55" stop-color="#0f766e"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs>';
+    var ART =
+      '<rect x="108" y="212" width="296" height="160" rx="16" fill="#fff"/>' +
+      '<path d="M96 142h320l40 78H56z" fill="#fde68a"/>' +
+      '<path d="M96 142h64l-24 78H56zM224 142h64v78h-64zM352 142h64l40 78h-64z" fill="#f59e0b"/>' +
+      '<rect x="140" y="252" width="66" height="58" rx="10" fill="#ccfbf1"/>' +
+      '<rect x="306" y="252" width="66" height="58" rx="10" fill="#ccfbf1"/>' +
+      '<rect x="226" y="276" width="60" height="96" rx="10" fill="#0f766e"/>' +
+      '<circle cx="272" cy="326" r="5" fill="#fde68a"/>' +
+      '<text x="256" y="452" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="58" fill="#fff">Market <tspan fill="#fde68a">AFG</tspan></text>';
+    function svg(body) {
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">' + DEFS + body + '</svg>';
+    }
+    var NORMAL = svg('<rect width="512" height="512" rx="110" fill="url(#bg)"/>' + ART);
+    var FULL   = svg('<rect width="512" height="512" fill="url(#bg)"/><g transform="translate(56 56) scale(0.78)">' + ART + '</g>');
+    var ICONS = [
+      { name: 'icon-192.png',         size: 192, src: NORMAL, label: 'Android (192)' },
+      { name: 'icon-512.png',         size: 512, src: NORMAL, label: 'Android (512)' },
+      { name: 'icon-maskable.png',    size: 512, src: FULL,   label: 'Android (maskable)' },
+      { name: 'apple-touch-icon.png', size: 180, src: FULL,   label: 'iPhone / iPad' }
+    ];
+    var grid = document.getElementById('grid'), err = document.getElementById('err');
+
+    function render(it) {
+      return new Promise(function (resolve, reject) {
+        var img = new Image();
+        img.onload = function () {
+          var c = document.createElement('canvas');
+          c.width = it.size; c.height = it.size;
+          c.getContext('2d').drawImage(img, 0, 0, it.size, it.size);
+          resolve(c);
+        };
+        img.onerror = function () { reject(new Error('svg')); };
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(it.src);
+      });
+    }
+    function download(it) {
+      return new Promise(function (resolve) {
+        it.canvas.toBlob(function (blob) {
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = it.name;
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
+          it.btn.textContent = '✓ ' + it.name;
+          it.btn.classList.add('done');
+          resolve();
+        }, 'image/png');
+      });
+    }
+    Promise.all(ICONS.map(function (it) {
+      return render(it).then(function (c) {
+        it.canvas = c;
+        var card = document.createElement('div'); card.className = 'card';
+        card.appendChild(c);
+        var b = document.createElement('b'); b.textContent = it.name; card.appendChild(b);
+        var btn = document.createElement('button'); btn.type = 'button'; btn.textContent = '⬇ ' + it.label;
+        btn.onclick = function () { download(it); };
+        it.btn = btn; card.appendChild(btn);
+        grid.appendChild(card);
+      });
+    })).catch(function () { err.style.display = 'block'; });
+    document.getElementById('all').onclick = function () {
+      var i = 0;
+      (function next() {
+        if (i >= ICONS.length || !ICONS[i].canvas) return;
+        download(ICONS[i++]).then(function () { setTimeout(next, 900); });
+      })();
+    };
+  })();
+  </script>
+</body>
+</html>

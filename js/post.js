@@ -55,6 +55,7 @@
     phone:        ['د زنګ شمېره', 'شماره تماس', 'Phone number'],
     whatsapp:     ['واټساپ شمېره', 'شماره واتساپ', 'WhatsApp number'],
     whatsappHint: ['که واټساپ هماغه شمېره وي، خالي یې پرېږده. پېرودونکي مستقیم تا ته زنګ/پیغام کوي.', 'اگر واتساپ همان شماره است، خالی بگذارید. خریداران مستقیم به شما زنگ/پیام می‌زنند.', 'Leave empty if WhatsApp is the same number. Buyers call/message you directly.'],
+    link:      ['لینک (اختیاري)', 'لینک (اختیاری)', 'Link (optional)'], 
     submit:       ['اعلان ولېږه', 'ارسال اعلان', 'Submit ad'],
     cancel:       ['لغوه', 'لغو', 'Cancel'],
     sent:         ['اعلان ولېږل شو ✓ له کتنې وروسته په سایټ کې خپرېږي', 'اعلان ارسال شد ✓ بعد از بررسی در سایت نشر می‌شود', 'Ad submitted ✓ It will appear on the site after review'],
@@ -569,7 +570,8 @@
       seller_name: v('seller_name') || null,
       seller_type: 'private',
       seller_phone: phone,
-      seller_whatsapp: wa
+      seller_whatsapp: wa,
+      body.link = (() => { const l = v('link'); return /^https?:\/\/\S+$/i.test(l) ? l : null; })();
     };
     body['title_' + I18N.lang] = title;                      // په اوسنۍ ژبه – ادمین نورې ژبې ورزیاتولی شي
     if (v('desc')) body['desc_' + I18N.lang] = v('desc');

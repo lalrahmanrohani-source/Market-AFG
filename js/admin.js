@@ -873,7 +873,8 @@
       seller_name: v('seller_name') || null, seller_type: v('seller_type') || 'private',
       seller_verified: chk('seller_verified'),
       seller_phone: normPhone(v('seller_phone')) || null,
-      seller_whatsapp: normPhone(v('seller_whatsapp')) || null
+      seller_whatsapp: normPhone(v('seller_whatsapp')) || null,
+         link: (() => { const l = v('link'); return (/^https?:\/\/\S+$/i.test(l) ? l : null); })()
     };
     if (!body.category_id || !body.province_id) { toast(tx('msg.error', { e: tx('ed.category') + ' / ' + tx('ed.province') }), 'error'); return; }
     const btn = $('#adSave');

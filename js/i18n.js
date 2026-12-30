@@ -225,7 +225,11 @@
       'common.close': 'بندول',
       'common.loading': 'انتظار وکړه...',
       'common.prev': 'مخکینی',
-      'common.next': 'بل'
+      'common.next': 'بل',
+      'ad.link': 'لینک',
+      'detail.link': 'لینک',
+      'ad.link': 'Link',
+      'detail.link': 'Link'
     },
 
     /* ================= دری ================= */

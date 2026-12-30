@@ -79,6 +79,7 @@
       createdAt: isoMs(r.created_at),
       views: Number(r.views) || 0,
       sold: r.status === 'sold',
+      link: r.link || null,
       status: r.status,
       userId: r.user_id || null
     };

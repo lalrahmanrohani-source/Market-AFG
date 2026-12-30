@@ -112,7 +112,7 @@
     'ed.sellerPhone':  ['د زنګ شمېره', 'شماره تماس', 'Phone number'],
     'ed.sellerWa':     ['واټساپ شمېره', 'شماره واتساپ', 'WhatsApp number'],
     'ed.phoneHint':    ['که شمېرې خالي وي، د سایټ عمومي شمېرې (تنظیمات) کارول کېږي.', 'اگر شماره‌ها خالی باشند، شماره‌های عمومی سایت (تنظیمات) استفاده می‌شود.', 'If empty, the site-wide numbers (Settings) are used.'],
-         'ed.link':    ['لینک (اختیاري)', 'لینک (اختیاری)', 'Link (optional)'],
+    'ed.link':         ['لینک (اختیاري)', 'لینک (اختیاری)', 'Link (optional)'],
     'ed.verified':     ['تایید شوی پلورونکی ✓', 'فروشنده تأیید شده ✓', 'Verified seller ✓'],
     'ed.noTitle':      ['(بې عنوانه)', '(بدون عنوان)', '(untitled)'],
     'users.title':     ['کاروونکي', 'کاربران', 'Users'],
@@ -570,6 +570,7 @@
       setVal('negotiable', ad.negotiable);
       setVal('delivery', ad.delivery);
       setVal('seller_verified', ad.seller_verified);
+      setVal('link', ad.link);
     } else {                                                 // د ادمین نوی اعلان: سمدستي خپور
       setVal('status', 'approved');
       setVal('currency', 'AFN');

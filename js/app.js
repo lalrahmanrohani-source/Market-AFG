@@ -404,6 +404,7 @@
           '<a class="btn btn-wa" href="' + esc(waLink(ad)) + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> ' + esc(t('detail.whatsapp')) + '</a>' +
           '<a class="btn btn-call" href="' + esc(telLink(ad)) + '"><i class="fa-solid fa-phone"></i> ' + esc(t('detail.call')) + '</a>' +
           '<button type="button" class="btn btn-share" data-share="' + ad.id + '"><i class="fa-solid fa-share-nodes"></i> ' + esc(t('detail.share')) + '</button>' +
+          (ad.link ? '<a class="action-btn link" href="' + esc(ad.link) + '" target="_blank" rel="noopener" title="' + esc(t('ad.link')) + '"><i class="fa-solid fa-link"></i></a>' : '') +
         '</div>' +
       '</div>';
 

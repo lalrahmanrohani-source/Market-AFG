@@ -5,6 +5,7 @@
   "lang": "ps",
   "dir": "rtl",
   "start_url": "./?source=pwa",
+    "id": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0f766e",

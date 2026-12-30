@@ -171,6 +171,7 @@
           '<div class="pf-grid pf-grid-3">' +
             '<div class="form-group"><label data-tx="price"></label><input type="number" name="price" min="0" step="any" inputmode="decimal" data-tx-ph="pricePh"></div>' +
             '<div class="form-group"><label data-tx="currency"></label><select name="currency"><option value="AFN">AFN – افغانۍ</option><option value="USD">USD – $</option></select></div>' +
+           '<div class="form-group"><label data-tx="link"></label><input type="url" name="link" maxlength="500" placeholder="https://..." dir="ltr"></div>' +
             '<div class="form-group"><label data-tx="per"></label><select name="per"><option value="" data-tx="perNone"></option><option value="unit.month" data-tx="perMonth"></option></select></div>' +
           '</div>' +
           '<div class="pf-checks">' +

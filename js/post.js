@@ -1,8 +1,8 @@
 // CHECK LINE: <b>&amp;&lt; */ /* ok
 /* =========================================================
-   Market AFG — js/post.js      (برخه ۱ له ۴)
-   د مشتري «اعلان خپور کړه» فورم: متنونه · مرستندویه · ډیزاین
-   مشتري اعلان له عکسونو سره لېږي → ستا په ادمین پینل کې
+   Market AFG — js/post.js      (برخه ۱ له ۲)
+   د مشتري «اعلان خپور کړه» فورم – له «لینک» ساحې سره
+   مشتري اعلان له عکسونو سره لېږي → په ادمین پینل کې
    «په انتظار» راځي → له تایید وروسته په سایټ کې خپرېږي
    ========================================================= */
 (function (global) {
@@ -40,6 +40,7 @@
     perMonth:     ['په میاشت (کرایه / معاش)', 'ماهانه (کرایه / معاش)', 'Per month (rent / salary)'],
     negotiable:   ['د خبرو وړ', 'قابل مذاکره', 'Negotiable'],
     delivery:     ['ډیلیوري شته', 'ارسال دارد', 'Delivery available'],
+    link:         ['لینک (اختیاري)', 'لینک (اختیاری)', 'Link (optional)'],
     images:       ['عکسونه', 'عکس‌ها', 'Photos'],
     imgHint:      ['تر ۱۰ عکسونو – لومړی عکس اصلي دی', 'تا ۱۰ عکس – عکس اول اصلی است', 'Up to 10 photos – the first one is the cover'],
     imgPick:      ['عکسونه انتخاب کړه', 'انتخاب عکس‌ها', 'Choose photos'],
@@ -55,7 +56,6 @@
     phone:        ['د زنګ شمېره', 'شماره تماس', 'Phone number'],
     whatsapp:     ['واټساپ شمېره', 'شماره واتساپ', 'WhatsApp number'],
     whatsappHint: ['که واټساپ هماغه شمېره وي، خالي یې پرېږده. پېرودونکي مستقیم تا ته زنګ/پیغام کوي.', 'اگر واتساپ همان شماره است، خالی بگذارید. خریداران مستقیم به شما زنگ/پیام می‌زنند.', 'Leave empty if WhatsApp is the same number. Buyers call/message you directly.'],
-    link:      ['لینک (اختیاري)', 'لینک (اختیاری)', 'Link (optional)'], 
     submit:       ['اعلان ولېږه', 'ارسال اعلان', 'Submit ad'],
     cancel:       ['لغوه', 'لغو', 'Cancel'],
     sent:         ['اعلان ولېږل شو ✓ له کتنې وروسته په سایټ کې خپرېږي', 'اعلان ارسال شد ✓ بعد از بررسی در سایت نشر می‌شود', 'Ad submitted ✓ It will appear on the site after review'],
@@ -99,8 +99,12 @@
     if (/^7\d{8}$/.test(d)) return '+93' + d;
     return (d.length >= 10 && d.length <= 15) ? '+' + d : null;
   }
+  function cleanLink(l) {                                   // سم https/http لینک یا null
+    l = String(l == null ? '' : l).trim();
+    return (/^https?:\/\/\S+$/i.test(l)) ? l : null;
+  }
 
-  /* ---------- 4. Styles (د فورم ډیزاین) ---------- */
+  /* ---------- 4. Styles ---------- */
   const css = document.createElement('style');
   css.textContent =
     '.pf-dialog{max-width:720px;padding:30px 26px 22px}' +
@@ -135,18 +139,12 @@
     '@media(max-width:600px){.pf-grid,.pf-grid-3{grid-template-columns:1fr}.pf-dialog{padding:24px 16px 14px}.pf-spec{grid-template-columns:1fr 1fr auto}.pf-spec .pf-spec-val{grid-column:1/-1;order:5}}';
   document.head.appendChild(css);
 
-  /* ===== د برخې ۱ پای — برخه ۲ همدلته لاندې پیسټ کړه ===== */
-
-    /* =========================================================
-     js/post.js — برخه ۲ له ۴: حالت · د فورم جوړښت · لیستونه · خلاصول / بندول
-     ========================================================= */
-
   /* ---------- 5. State ---------- */
   const state = { open: false, images: [], uploads: 0, sess: 0, dirty: false, pendingOpen: false, sending: false };
   let modal = null, form = null, errBox = null, imgSeq = 0;
   const F = (name) => form.elements.namedItem(name);
 
-  /* ---------- 6. Build the form modal (یو ځل جوړېږي) ---------- */
+  /* ---------- 6. Build the form modal ---------- */
   function build() {
     if (modal) return modal;
     modal = document.createElement('div');
@@ -172,9 +170,9 @@
           '<div class="pf-grid pf-grid-3">' +
             '<div class="form-group"><label data-tx="price"></label><input type="number" name="price" min="0" step="any" inputmode="decimal" data-tx-ph="pricePh"></div>' +
             '<div class="form-group"><label data-tx="currency"></label><select name="currency"><option value="AFN">AFN – افغانۍ</option><option value="USD">USD – $</option></select></div>' +
-           '<div class="form-group"><label data-tx="link"></label><input type="url" name="link" maxlength="500" placeholder="https://..." dir="ltr"></div>' +
             '<div class="form-group"><label data-tx="per"></label><select name="per"><option value="" data-tx="perNone"></option><option value="unit.month" data-tx="perMonth"></option></select></div>' +
           '</div>' +
+          '<div class="form-group"><label data-tx="link"></label><input type="url" name="link" maxlength="500" placeholder="https://..." dir="ltr"></div>' +
           '<div class="pf-checks">' +
             '<label class="filter-check"><input type="checkbox" name="negotiable"><span><i class="fa-solid fa-handshake"></i> <span data-tx="negotiable"></span></span></label>' +
             '<label class="filter-check"><input type="checkbox" name="delivery"><span><i class="fa-solid fa-truck-fast"></i> <span data-tx="delivery"></span></span></label>' +
@@ -215,7 +213,7 @@
     return modal;
   }
 
-  /* ---------- 7. Selects: کټګورۍ او ولایتونه (له DATA څخه – ډیټابیس یې ډکوي) ---------- */
+  /* ---------- 7. Selects ---------- */
   function fillSelect(sel, items) {
     const cur = sel.value;
     sel.innerHTML = '<option value="">' + esc(tx('select')) + '</option>' +
@@ -238,15 +236,15 @@
     errBox.hidden = !msg;
     if (msg) errBox.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
-  function prefill() {                                       // نوم او شمېره له حساب څخه
+  function prefill() {
     const p = AUTH.profile || {}, m = (AUTH.user && AUTH.user.user_metadata) || {};
     if (!F('seller_name').value)  F('seller_name').value  = p.name  || m.name  || '';
     if (!F('seller_phone').value) F('seller_phone').value = p.phone || m.phone || '';
   }
   function reset() {
     form.reset();
-    resetImages();                                           // برخه ۳
-    renderSpecs([]);                                         // برخه ۴
+    resetImages();
+    renderSpecs([]);
     showError('');
     state.dirty = false;
   }
@@ -271,7 +269,7 @@
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     lock(false);
-    cleanupUploads();                                        // برخه ۳: اپلوډ شوي خو نه لېږل شوي عکسونه له بکس څخه پاکوي
+    cleanupUploads();
     reset();
   }
   document.addEventListener('click', (e) => {
@@ -279,11 +277,9 @@
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.open) closeForm(false); });
 
-  /* ===== د برخې ۲ پای — برخه ۳ همدلته لاندې پیسټ کړه ===== */
-
-
-    /* =========================================================
-     js/post.js — برخه ۳ له ۴: عکسونه (کوچني کول · اپلوډ · تمبنیلونه · اصلي · حذف · راکش)
+  /* ===== د برخې ۱ پای — برخه ۲ همدلته لاندې پیسټ کړه ===== */
+     /* =========================================================
+     js/post.js — برخه ۲ له ۲ (وروستۍ): عکسونه · مشخصات · لېږل · پیل
      ========================================================= */
 
   /* ---------- 9. Storage (د عکسونو بکس) ---------- */
@@ -353,13 +349,13 @@
 
   /* ---------- 11. Image state & thumbnails ---------- */
   function resetImages() {
-    state.sess++;                                              // زاړه (روان) اپلوډونه له پامه غورځول کېږي
+    state.sess++;
     state.images.forEach((x) => { if (x.tempUrl) URL.revokeObjectURL(x.tempUrl); });
     state.images = [];
     state.uploads = 0;
     renderThumbs();
   }
-  function cleanupUploads() {                                  // اپلوډ شوي خو نه لېږل شوي عکسونه له بکس څخه پاکوي
+  function cleanupUploads() {
     const paths = state.images.map((x) => x.path).filter(Boolean);
     if (paths.length) storageRemove(paths);
   }
@@ -383,7 +379,7 @@
     const bar = modal && modal.querySelector('.pf-thumb[data-id="' + en.id + '"] .pf-thumb-bar');
     if (bar) bar.style.setProperty('--p', en.progress + '%');
   }
-  function makeCover(id) {                                     // ★ = اصلي عکس (لومړی ځای)
+  function makeCover(id) {
     const i = state.images.findIndex((x) => x.id === id);
     if (i <= 0) return;
     const en = state.images.splice(i, 1)[0];
@@ -395,7 +391,7 @@
     if (i < 0) return;
     const en = state.images.splice(i, 1)[0];
     if (en.tempUrl) URL.revokeObjectURL(en.tempUrl);
-    if (en.path) storageRemove([en.path]);                     // له بکس څخه هم پاک
+    if (en.path) storageRemove([en.path]);
     renderThumbs();
   }
   async function processFile(file) {
@@ -414,7 +410,7 @@
       if (!uid) throw new Error('login');
       const path = uid + '/' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8) + '.jpg';
       const url = await uploadBlob(blob, path, (p) => { en.progress = p; updateProgress(en); });
-      if (sess !== state.sess || state.images.indexOf(en) < 0) { storageRemove([path]); return; }   // فورم بند شو / عکس لرې شو
+      if (sess !== state.sess || state.images.indexOf(en) < 0) { storageRemove([path]); return; }
       en.url = url; en.path = path; en.status = 'done';
     } catch (e) {
       console.error('[post] upload:', e);
@@ -426,7 +422,7 @@
   }
   function addFiles(files) { Array.from(files || []).forEach(processFile); }
 
-  /* ---------- 12. Image events (کلیک · انتخاب · راکش کول) ---------- */
+  /* ---------- 12. Image events ---------- */
   document.addEventListener('click', (e) => {
     if (!state.open) return;
     if (e.target.closest('#pfPick')) { $('#pfFile', modal).click(); return; }
@@ -443,7 +439,7 @@
   });
   ['dragenter', 'dragover'].forEach((ev) => document.addEventListener(ev, (e) => {
     if (!state.open) return;
-    e.preventDefault();                                        // د فورم پر مهال فایل بل ځای نه خلاصېږي
+    e.preventDefault();
     const drop = e.target.closest && e.target.closest('#pfDrop');
     if (drop) drop.classList.add('dragover');
   }));
@@ -458,14 +454,9 @@
     if (drop) { drop.classList.remove('dragover'); addFiles(e.dataTransfer && e.dataTransfer.files); }
   });
 
-  /* ===== د برخې ۳ پای — برخه ۴ همدلته لاندې پیسټ کړه ===== */
-    /* =========================================================
-     js/post.js — برخه ۴ له ۴ (وروستۍ): مشخصات · چک · لېږل · تڼۍ · حساب · ژبه · پیل
-     ========================================================= */
-
   /* ---------- 13. Specs (مشخصات – اختیاري) ---------- */
   let specRev = {};
-  function buildSpecValues() {                               // د ارزښتونو وړاندیز لیست (نوی، کارول شوی...) + د ژباړې نقشه
+  function buildSpecValues() {
     let dl = document.getElementById('pfSpecValues');
     if (!dl) { dl = document.createElement('datalist'); dl.id = 'pfSpecValues'; document.body.appendChild(dl); }
     specRev = {};
@@ -498,8 +489,8 @@
       const key = row.querySelector('.pf-spec-key').value, unit = row.querySelector('.pf-spec-unit').value;
       let val = row.querySelector('.pf-spec-val').value.trim();
       if (!val) return null;
-      if (specRev[norm(val)]) val = specRev[norm(val)];                            // «نوی» → spec.new (په ۳ ژبو ښودل کېږي)
-      else if (unit && /^\d+(\.\d+)?$/.test(toEn(val))) val = Number(toEn(val));   // 95000 + واحد → شمېره
+      if (specRev[norm(val)]) val = specRev[norm(val)];
+      else if (unit && /^\d+(\.\d+)?$/.test(toEn(val))) val = Number(toEn(val));
       return unit ? [key, val, unit] : [key, val];
     }).filter(Boolean).slice(0, MAX_SPECS);
   }
@@ -517,16 +508,16 @@
     const rm = e.target.closest('#pfSpecs [data-spec="remove"]');
     if (rm) { rm.closest('.pf-spec').remove(); state.dirty = true; }
   });
-  document.addEventListener('keydown', (e) => {               // Enter په مشخصه کې = نوې کرښه (نه لېږل)
+  document.addEventListener('keydown', (e) => {
     if (state.open && e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.closest('#pfSpecs')) { e.preventDefault(); addSpecRow(); }
   });
 
-  /* ---------- 14. Dirty tracking (د بندولو پر مهال پوښتنه) ---------- */
+  /* ---------- 14. Dirty tracking ---------- */
   ['input', 'change'].forEach((ev) => document.addEventListener(ev, (e) => {
     if (state.open && e.target.closest && e.target.closest('#postForm')) state.dirty = true;
   }));
 
-  /* ---------- 15. Notify (اوږد پیغام) ---------- */
+  /* ---------- 15. Notify ---------- */
   let toastTimer;
   function notify(msg, type, ms) {
     const tt = document.getElementById('toast');
@@ -554,12 +545,11 @@
     if (!cat || !prov)            { showError(tx('errCat'));   F(cat ? 'province_id' : 'category_id').focus(); return; }
     if (title.length < 5)         { showError(tx('errTitle')); F('title').focus(); return; }
     if (!phone || (waRaw && !wa)) { showError(tx('errPhone')); F(phone ? 'seller_whatsapp' : 'seller_phone').focus(); return; }
-
     const p = toEn(v('price')), pn = Number(p);
     const body = {
       user_id: AUTH.user.id,
       category_id: cat, province_id: prov,
-      status: 'pending',                                      // ادمین یې په پینل کې تاییدوي (یا auto_approve)
+      status: 'pending',
       price: (p === '' || !isFinite(pn) || pn < 0) ? null : pn,
       currency: v('currency') || 'AFN',
       per: v('per') || null,
@@ -571,11 +561,10 @@
       seller_type: 'private',
       seller_phone: phone,
       seller_whatsapp: wa,
-      body.link = (() => { const l = v('link'); return /^https?:\/\/\S+$/i.test(l) ? l : null; })();
+      link: cleanLink(v('link'))
     };
-    body['title_' + I18N.lang] = title;                      // په اوسنۍ ژبه – ادمین نورې ژبې ورزیاتولی شي
+    body['title_' + I18N.lang] = title;
     if (v('desc')) body['desc_' + I18N.lang] = v('desc');
-
     const btn = $('#pfSubmit', modal);
     state.sending = true;
     btn.classList.add('loading');
@@ -584,10 +573,10 @@
       const r = await AUTH.rest('POST', 'ads', body, 'return=representation');
       const row = Array.isArray(r) ? r[0] : r;
       state.images.forEach((x) => { if (x.tempUrl) URL.revokeObjectURL(x.tempUrl); });
-      state.images = [];                                      // عکسونه اوس د اعلان دي – له بکس څخه نه پاکېږي
+      state.images = [];
       state.dirty = false;
       closeForm(true);
-      if (row && row.status === 'approved') {                 // auto_approve فعال و → سمدستي خپور شو
+      if (row && row.status === 'approved') {
         notify(tx('published'), 'success', 4000);
         setTimeout(() => { location.hash = '#ad-' + row.id; location.reload(); }, 1200);
       } else {
@@ -612,20 +601,20 @@
   document.addEventListener('click', (e) => {
     if (!e.target.closest('#postAdBtn, [data-post-ad]')) return;
     e.preventDefault();
-    e.stopPropagation();                                      // د app.js «راتلونکی قدم» پیغام نور نه ښکاري
+    e.stopPropagation();
     openForm();
   }, true);
-  document.addEventListener('click', (e) => {                 // د ننوتلو کړکۍ بې له ننوتلو بنده شوه → فورم پخپله نه خلاصېږي
+  document.addEventListener('click', (e) => {
     if (e.target.closest('#authModal [data-close]')) state.pendingOpen = false;
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !state.open) state.pendingOpen = false; });
   document.addEventListener('authchange', (e) => {
     const user = e.detail && e.detail.user;
-    if (user && state.pendingOpen) { state.pendingOpen = false; setTimeout(openForm, 350); }   // له ننوتلو/راجستر وروسته فورم خلاصېږي
-    if (!user && state.open) closeForm(true);                                                  // ووت → فورم بندېږي
+    if (user && state.pendingOpen) { state.pendingOpen = false; setTimeout(openForm, 350); }
+    if (!user && state.open) closeForm(true);
   });
   document.addEventListener('langchange', () => {
-    const specs = collectSpecs();                             // لومړی له زړې نقشې سره راټول
+    const specs = collectSpecs();
     buildSpecValues();
     if (!modal) return;
     applyTx(modal);

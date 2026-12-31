@@ -514,7 +514,3 @@ html[dir="ltr"] .lb-prev i,html[dir="ltr"] .lb-next i{transform:scaleX(-1)}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1}
 }
-.action-btn.link{background:#64748b}
-.action-btn.link:hover{background:#475569;box-shadow:0 8px 18px rgba(100,116,139,.4)}
-.btn-link{background:var(--surface-2);color:var(--text)}
-.btn-link:hover{background:var(--border)}
